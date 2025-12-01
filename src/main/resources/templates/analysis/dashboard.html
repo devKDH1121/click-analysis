@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>📊 클릭 분석 대시보드</title>
+    <style>
+        /* 기본적인 테이블 스타일 */
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        table, th, td { border: 1px solid #ddd; border-collapse: collapse; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        .chart-container { margin: 20px 0; border: 1px solid #eee; padding: 15px; display: inline-block; }
+    </style>
+</head>
+<body>
+<h2>📊 클릭 분석 대시보드</h2>
+
+<p th:if="${errorMessage}" style="color: red;" th:text="${errorMessage}"></p>
+
+<div th:if="${analysis}">
+
+    <h3>전체 클릭 수: <span th:text="${analysis.totalClicks}">0</span> 회</h3>
+
+    <hr/>
+
+    <div class="chart-container">
+        <h4>링크별 클릭 비율 그래프</h4>
+        <img th:src="@{'data:image/png;base64,' + ${analysis.pieChartBase64}}"
+             alt="클릭 비율 파이 차트"
+             style="max-width: 600px; display: block;"/>
+    </div>
+
+    <hr/>
+
+
+</div>
+</body>
+</html>
